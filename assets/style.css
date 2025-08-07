@@ -1,0 +1,134 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+
+:root{
+    --title-color: #0f7960;
+    --background-color: #d5e6d5;
+    --span-color: #18331c;
+    --font-primary:  "Inter", sans-serif;
+}
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    font-family: var(--font-primary);
+    background: var(--background-color);
+    padding: 0;
+    margin: 0;
+}
+
+.menu{
+    box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
+    width: 100%;
+    position: sticky;
+
+}
+
+
+.navbar{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+}
+
+.title{
+    color: var(--title-color);
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+span{
+    color: var(--span-color);
+}
+
+.list-ul{
+    display: flex;
+    justify-content: center;
+    list-style: none;
+}
+
+.list-link{
+    text-decoration: none;
+    font-weight: 500;
+    padding: 1rem 1.5rem;
+}
+
+.item-list{
+    text-decoration: none;
+    color: var(--title-color);
+    position: relative;
+}
+
+.item-list::after{
+    content: " ";
+    width: 0%;
+    height: 2px;
+    background-color: var(--title-color);
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    transition: width 0.5s ease-in-out;
+}
+.item-list:hover::after{
+    width: 100%;
+    
+}
+
+.bottom-bar{
+    display: none;
+}
+
+.menu-mobi{
+    display: none;
+}
+
+@media screen and (max-width: 768px){
+    .navbar{
+        padding: 1.5rem 3rem;
+    }
+
+    .list-nav{
+        display: none;
+    }
+
+    .bottom-bar{
+        display: block;
+    }
+
+    .bottom-bar button{
+        background: transparent;
+        border: none;
+        cursor: pointer;
+    }
+
+    .list-ul{
+        display: flex;
+        flex-direction: column;
+        text-align: center;
+        padding-bottom: 0.9rem;
+    }
+
+    .item-list{
+        display: block;
+        padding-top: 1rem;
+    }
+
+    .open{
+        display: block;
+    }
+
+    .menu-mobi .item-list{
+        width: fit-content;
+        margin: 0 auto;
+    }
+
+    
+    
+}
+
+
